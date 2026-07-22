@@ -188,6 +188,22 @@
   </div>
 </section>
 
+<!-- FREE LEAD MAGNET -->
+<section class="max-w-2xl mx-auto px-6 py-16">
+  <div class="panel rounded-2xl p-8 sm:p-10 text-center">
+    <span class="inline-block text-xs font-bold tracking-[3px] px-3 py-1.5 rounded" style="background:var(--accent); color:#120b06;">FREE PREVIEW</span>
+    <h2 class="display text-2xl sm:text-3xl mt-4">Want 3 More Real Q&amp;A Breakdowns?</h2>
+    <p class="mt-3" style="color:var(--muted);">Get 3 more bad-answer-vs-winning-answer examples from the guide, free, straight to your inbox.</p>
+    <form id="lead-form" class="mt-6 flex flex-col sm:flex-row gap-3 justify-center" novalidate>
+      <input type="email" name="fields[email]" required placeholder="you@email.com" aria-label="Email address"
+        class="rounded-lg px-4 py-3 text-base w-full sm:w-72" style="border:1px solid var(--card-border); background:var(--panel); color:var(--ink);">
+      <button type="submit" class="btn-buy rounded-lg px-6 py-3 text-base whitespace-nowrap">Send Me the Examples</button>
+    </form>
+    <p id="lead-form-msg" class="mt-3 text-sm" style="color:var(--muted);" aria-live="polite"></p>
+    <p class="mt-2 text-xs" style="color:var(--muted);">No spam. Unsubscribe anytime.</p>
+  </div>
+</section>
+
 <!-- WHAT'S INSIDE -->
 <section class="max-w-4xl mx-auto px-6 py-16">
   <h2 class="display text-2xl sm:text-3xl text-center mb-10">What's Inside</h2>
@@ -235,6 +251,41 @@
     apply(prefersDark);
     document.getElementById('theme-toggle').addEventListener('click', function(){
       apply(!root.classList.contains('dark'));
+    });
+  })();
+</script>
+<script>
+  (function(){
+    var LEAD_FORM_ENDPOINT = "https://assets.mailerlite.com/jsonp/2524099/forms/193649867497670503/subscribe";
+    var form = document.getElementById('lead-form');
+    var msg = document.getElementById('lead-form-msg');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (LEAD_FORM_ENDPOINT.indexOf('REPLACE_WITH') === 0) {
+        msg.textContent = 'Form not connected yet — add your MailerLite form URL.';
+        msg.style.color = 'var(--bad)';
+        return;
+      }
+      var email = form.elements['fields[email]'].value;
+      var btn = form.querySelector('button');
+      btn.disabled = true;
+      msg.textContent = 'Sending...';
+      msg.style.color = 'var(--muted)';
+      fetch(LEAD_FORM_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'fields[email]=' + encodeURIComponent(email)
+      }).then(function(){
+        msg.textContent = "Check your inbox — the examples are on their way.";
+        msg.style.color = 'var(--good)';
+        form.reset();
+      }).catch(function(){
+        msg.textContent = 'Something went wrong. Please try again.';
+        msg.style.color = 'var(--bad)';
+      }).finally(function(){
+        btn.disabled = false;
+      });
     });
   })();
 </script>
